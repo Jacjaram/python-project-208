@@ -1,8 +1,4 @@
-setup:
-	pwd
-	ls -la
-	ls -la pyproject.toml uv.lock
-	uv sync
+setup: ; pwd; ls -la; ls -la pyproject.toml uv.lock; uv sync
 
 install:
 	uv sync
