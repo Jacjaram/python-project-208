@@ -22,7 +22,7 @@ class UserCreateView(SuccessMessageMixin, CreateView):
     form_class = UserRegisterForm
     template_name = 'users/user_create.html'
     success_url = reverse_lazy('login')
-    success_message = 'Usuario registrado exitosamente.'
+    success_message = 'Usuario registrado con éxito'
 
 
 class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, UpdateView):
@@ -31,7 +31,7 @@ class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
     form_class = UserUpdateForm
     template_name = 'users/user_update.html'
     success_url = reverse_lazy('users_list')
-    success_message = 'Usuario actualizado exitosamente.'
+    success_message = 'Usuario registrado con éxito'
 
     def test_func(self):
         return self.request.user.pk == self.kwargs['pk']
@@ -42,7 +42,7 @@ class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
     model = User
     template_name = 'users/user_delete.html'
     success_url = reverse_lazy('users_list')
-    success_message = 'Usuario eliminado exitosamente.'
+    success_message = 'Usuario registrado con éxito'
 
     def test_func(self):
         return self.request.user.pk == self.kwargs['pk']
