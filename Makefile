@@ -1,5 +1,4 @@
-
-CODE_DIR := $(if $(filter code,$(notdir $(CURDIR))),.,code)
+CODE_DIR := code
 
 setup:
 	pwd
