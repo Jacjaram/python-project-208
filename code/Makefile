@@ -1,5 +1,8 @@
 
 setup:
+	pwd
+	ls -la
+	ls -la pyproject.toml uv.lock
 	uv sync
 
 install:
