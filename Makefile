@@ -2,7 +2,10 @@
 CODE_DIR := $(if $(filter code,$(notdir $(CURDIR))),.,code)
 
 setup:
-	cd $(CODE_DIR) && uv sync
+        pwd
+        ls -la
+        ls -la pyproject.toml uv.lock || true
+        cd $(CODE_DIR) && uv sync
 
 start-server:
 	cd $(CODE_DIR) && uv run python manage.py runserver 0.0.0.0:3000
