@@ -1,6 +1,7 @@
 
 setup:
 	uv sync
+	uv run python manage.py migrate
 
 install:
 	uv sync
