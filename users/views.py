@@ -13,6 +13,9 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+logger = logging.getLogger(__name__)
+
+
 class UserListView(ListView):
     """Lista de usuarios. Pública (sin login)."""
     model = User
@@ -38,7 +41,12 @@ class UserCreateView(SuccessMessageMixin, CreateView):
         return super().form_invalid(form)
 
 
-class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, UpdateView):
+class UserUpdateView(
+    LoginRequiredMixin,
+    UserPassesTestMixin,
+    SuccessMessageMixin,
+    UpdateView
+):
     """Editar usuario. Solo el propio usuario."""
     model = User
     form_class = UserUpdateForm
@@ -50,7 +58,12 @@ class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixi
         return self.request.user.pk == self.kwargs['pk']
 
 
-class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, DeleteView):
+class UserDeleteView(
+    LoginRequiredMixin,
+    UserPassesTestMixin,
+    SuccessMessageMixin,
+    DeleteView
+):
     """Eliminar usuario. Solo el propio usuario."""
     model = User
     template_name = 'users/user_delete.html'
