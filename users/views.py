@@ -28,7 +28,6 @@ class UserCreateView(SuccessMessageMixin, CreateView):
         print('REGISTRATION ERRORS:', form.errors.as_json())
         return super().form_invalid(form)
 
-
 class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, UpdateView):
     """Editar usuario. Solo el propio usuario."""
     model = User
