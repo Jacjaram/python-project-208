@@ -1,5 +1,5 @@
 from django.shortcuts import render
-
+from django.contrib.auth.views import LoginView
 # Create your views here.
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
@@ -72,3 +72,7 @@ class UserDeleteView(
 
     def test_func(self):
         return self.request.user.pk == self.kwargs['pk']
+
+class CustomLoginView(SuccessMessageMixin, LoginView):
+    template_name = 'users/login.html'
+    success_message = 'Has iniciado sesión'
