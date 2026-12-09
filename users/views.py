@@ -18,11 +18,15 @@ class UserListView(ListView):
 
 
 class UserCreateView(SuccessMessageMixin, CreateView):
-    """Registro de usuario. Redirige al login tras éxito."""
     form_class = UserRegisterForm
     template_name = 'users/user_create.html'
     success_url = reverse_lazy('login')
     success_message = 'Usuario registrado con éxito'
+
+    def form_invalid(self, form):
+        print('REGISTRATION POST KEYS:', list(self.request.POST.keys()))
+        print('REGISTRATION ERRORS:', form.errors.as_json())
+        return super().form_invalid(form)
 
 
 class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, UpdateView):
