@@ -8,6 +8,9 @@ from django.contrib.auth.models import User
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib import messages
 from .forms import UserRegisterForm, UserUpdateForm
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class UserListView(ListView):
@@ -24,9 +27,16 @@ class UserCreateView(SuccessMessageMixin, CreateView):
     success_message = 'Usuario registrado con éxito'
 
     def form_invalid(self, form):
-        print('REGISTRATION POST KEYS:', list(self.request.POST.keys()))
-        print('REGISTRATION ERRORS:', form.errors.as_json())
+        logger.error(
+            'REGISTRATION POST KEYS: %s',
+            list(self.request.POST.keys())
+        )
+        logger.error(
+            'REGISTRATION ERRORS: %s',
+            form.errors.as_json()
+        )
         return super().form_invalid(form)
+
 
 class UserUpdateView(LoginRequiredMixin, UserPassesTestMixin, SuccessMessageMixin, UpdateView):
     """Editar usuario. Solo el propio usuario."""
