@@ -43,16 +43,10 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
     def form_valid(self, form):
         try:
             response = super().form_valid(form)
-            messages.success(
-                self.request,
-                'Estado eliminado con éxito.'
-            )
+            messages.success(self.request, 'Статус успешно удален')
             return response
         except ProtectedError:
-            messages.error(
-                self.request,
-                'No se puede eliminar el estado porque está en uso.'
-            )
+            messages.error(self.request, 'Невозможно удалить статус, потому что он используется')
             return redirect('status_list')
 
 
