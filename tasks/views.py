@@ -24,7 +24,7 @@ class StatusCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     form_class = StatusForm
     template_name = 'tasks/status_create.html'
     success_url = reverse_lazy('status_list')
-    success_message = 'Estado creado exitosamente.'
+    success_message = 'Estado creado con éxito.'
 
 
 class StatusUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
@@ -32,7 +32,7 @@ class StatusUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     form_class = StatusForm
     template_name = 'tasks/status_update.html'
     success_url = reverse_lazy('status_list')
-    success_message = 'Estado actualizado exitosamente.'
+    success_message = 'Estado actualizado con éxito.'
 
 
 class StatusDeleteView(LoginRequiredMixin, DeleteView):
@@ -43,10 +43,16 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
     def form_valid(self, form):
         try:
             response = super().form_valid(form)
-            messages.success(self.request, 'Estado eliminado exitosamente.')
+            messages.success(
+                self.request,
+                'Estado eliminado con éxito.'
+            )
             return response
         except ProtectedError:
-            messages.error(self.request, 'No se puede eliminar el estado porque está en uso.')
+            messages.error(
+                self.request,
+                'No se puede eliminar el estado porque está en uso.'
+            )
             return redirect('status_list')
 
 
@@ -99,7 +105,10 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         return self.get_object().author == self.request.user
 
     def form_valid(self, form):
-        messages.success(self.request, 'Tarea eliminada con éxito.')
+        messages.success(
+            self.request,
+            'Tarea eliminada con éxito.'
+        )
         return super().form_valid(form)
 
 
@@ -116,7 +125,7 @@ class LabelCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     form_class = LabelForm
     template_name = 'tasks/label_create.html'
     success_url = reverse_lazy('label_list')
-    success_message = 'Etiqueta creada exitosamente.'
+    success_message = 'Etiqueta creada con éxito.'
 
 
 class LabelUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
@@ -124,7 +133,7 @@ class LabelUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     form_class = LabelForm
     template_name = 'tasks/label_update.html'
     success_url = reverse_lazy('label_list')
-    success_message = 'Etiqueta actualizada exitosamente.'
+    success_message = 'Etiqueta actualizada con éxito.'
 
 
 class LabelDeleteView(LoginRequiredMixin, DeleteView):
@@ -134,9 +143,17 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
 
     def form_valid(self, form):
         label = self.get_object()
-        if label.task_set.exists():  # o label.tasks.exists() según el related_name
-            messages.error(self.request, 'No se puede eliminar la etiqueta porque está en uso.')
+
+        if label.task_set.exists():
+            messages.error(
+                self.request,
+                'No se puede eliminar la etiqueta porque está en uso.'
+            )
             return redirect('label_list')
+
         response = super().form_valid(form)
-        messages.success(self.request, 'Etiqueta eliminada exitosamente.')
+        messages.success(
+            self.request,
+            'Etiqueta eliminada con éxito.'
+        )
         return response

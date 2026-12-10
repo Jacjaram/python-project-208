@@ -1,6 +1,5 @@
 from django.shortcuts import render
-from django.contrib.auth.views import LoginView
-# Create your views here.
+from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -11,10 +10,6 @@ from .forms import UserRegisterForm, UserUpdateForm
 import logging
 
 logger = logging.getLogger(__name__)
-
-
-logger = logging.getLogger(__name__)
-
 
 class UserListView(ListView):
     """Lista de usuarios. Pública (sin login)."""
@@ -52,7 +47,7 @@ class UserUpdateView(
     form_class = UserUpdateForm
     template_name = 'users/user_update.html'
     success_url = reverse_lazy('users_list')
-    success_message = 'Usuario registrado con éxito'
+    success_message = 'Usuario modificado con éxito'
 
     def test_func(self):
         return self.request.user.pk == self.kwargs['pk']
@@ -68,11 +63,21 @@ class UserDeleteView(
     model = User
     template_name = 'users/user_delete.html'
     success_url = reverse_lazy('users_list')
-    success_message = 'Usuario registrado con éxito'
+    success_message = 'Usuario eliminado con éxito'
 
     def test_func(self):
         return self.request.user.pk == self.kwargs['pk']
 
+
 class CustomLoginView(SuccessMessageMixin, LoginView):
     template_name = 'users/login.html'
     success_message = 'Has iniciado sesión'
+
+
+class CustomLogoutView(LogoutView):
+    next_page = reverse_lazy('home')
+
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            messages.success(request, 'Has cerrado sesión')
+        return super().dispatch(request, *args, **kwargs)
