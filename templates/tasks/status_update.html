@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% load django_bootstrap5 %}
 {% block content %}
-<h1>Изменение статуса</h1>
-<form method="post">
-    {% csrf_token %}
-    {% bootstrap_form form %}
-    <button type="submit" class="btn btn-primary">Сохранить</button>
-</form>
+<div class="container mt-4">
+    <h1>Editar</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        <button type="submit" class="btn btn-primary mt-3">Guardar</button>
+    </form>
+</div>
 {% endblock %}
