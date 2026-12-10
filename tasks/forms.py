@@ -1,5 +1,9 @@
+
 from django import forms
+from django.contrib.auth.models import User
+
 from .models import Task, Status, Label
+
 
 class StatusForm(forms.ModelForm):
     class Meta:
@@ -7,17 +11,28 @@ class StatusForm(forms.ModelForm):
         fields = ['name']
         labels = {'name': 'Nombre'}
 
+
 class LabelForm(forms.ModelForm):
     class Meta:
         model = Label
         fields = ['name']
         labels = {'name': 'Nombre'}
 
+
 class TaskForm(forms.ModelForm):
+    executor = forms.ModelChoiceField(
+        queryset=User.objects.all(),
+        required=True,
+        label='Ejecutor',
+        empty_label='---------',
+    )
+
     labels = forms.ModelMultipleChoiceField(
         queryset=Label.objects.all(),
         required=False,
-        widget=forms.SelectMultiple(attrs={'class': 'form-select', 'size': 5}),
+        widget=forms.SelectMultiple(
+            attrs={'class': 'form-select', 'size': 5}
+        ),
         label='Etiquetas',
     )
 
@@ -31,3 +46,9 @@ class TaskForm(forms.ModelForm):
             'executor': 'Ejecutor',
             'labels': 'Etiquetas',
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['executor'].label_from_instance = (
+            lambda user: user.get_full_name() or user.username
+        )

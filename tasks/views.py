@@ -136,8 +136,12 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
-        try:
-            return super().post(request, *args, **kwargs)
-        except ProtectedError:
-            messages.error(request, 'No se puede eliminar la etiqueta porque está en uso')
+
+        if Task.objects.filter(labels=self.object).exists():
+            messages.error(
+                request,
+                'No se puede eliminar la etiqueta porque está en uso'
+            )
             return redirect('label_list')
+
+        return super().post(request, *args, **kwargs)
