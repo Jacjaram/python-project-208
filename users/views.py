@@ -47,7 +47,7 @@ class UserUpdateView(
     form_class = UserUpdateForm
     template_name = 'users/user_update.html'
     success_url = reverse_lazy('users_list')
-    success_message = 'Usuario modificado con éxito'
+    success_message = 'Usuario actualizado con éxito'
 
     def test_func(self):
         return self.request.user.pk == self.kwargs['pk']
