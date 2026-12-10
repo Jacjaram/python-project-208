@@ -43,11 +43,12 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         try:
-            return super().post(request, *args, **kwargs)
+            response = super().post(request, *args, **kwargs)
+            messages.success(request, 'Estado eliminado con éxito.')
+            return response
         except ProtectedError:
             messages.error(request, 'No se puede eliminar el estado porque está en uso')
             return redirect('status_list')
-
 
 # ============ TAREAS ============
 
@@ -144,4 +145,6 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
             )
             return redirect('label_list')
 
-        return super().post(request, *args, **kwargs)
+        response = super().post(request, *args, **kwargs)
+        messages.success(request, 'Etiqueta eliminada con éxito.')
+        return response
