@@ -8,6 +8,7 @@ class UserRegisterForm(UserCreationForm):
     username = forms.CharField(label='Nombre de usuario')
     password1 = forms.CharField(label='Contraseña', widget=forms.PasswordInput)
     password2 = forms.CharField(label='Contraseña (confirmación)', widget=forms.PasswordInput)
+    
     class Meta:
         model = User
         fields = ['first_name', 'last_name', 'username']

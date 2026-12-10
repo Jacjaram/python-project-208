@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% load django_bootstrap5 %}
+
 {% block content %}
 <div class="container mt-4">
-    <h1>Editar</h1>
+    <h1>Editar estado</h1>
     <form method="post">
         {% csrf_token %}
         {% bootstrap_form form %}

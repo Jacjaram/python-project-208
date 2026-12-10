@@ -40,13 +40,12 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
     template_name = 'tasks/status_delete.html'
     success_url = reverse_lazy('status_list')
 
-    def form_valid(self, form):
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
         try:
-            response = super().form_valid(form)
-            messages.success(self.request, 'Estado eliminado con éxito')
-            return response
+            return super().post(request, *args, **kwargs)
         except ProtectedError:
-            messages.error(self.request, 'No se puede eliminar el estado porque está en uso')
+            messages.error(request, 'No se puede eliminar el estado porque está en uso')
             return redirect('status_list')
 
 
@@ -135,19 +134,10 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
     template_name = 'tasks/label_delete.html'
     success_url = reverse_lazy('label_list')
 
-    def form_valid(self, form):
-        label = self.get_object()
-
-        if label.task_set.exists():
-            messages.error(
-                self.request,
-                'No se puede eliminar la etiqueta porque está en uso.'
-            )
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        try:
+            return super().post(request, *args, **kwargs)
+        except ProtectedError:
+            messages.error(request, 'No se puede eliminar la etiqueta porque está en uso')
             return redirect('label_list')
-
-        response = super().form_valid(form)
-        messages.success(
-            self.request,
-            'Etiqueta eliminada con éxito.'
-        )
-        return response
