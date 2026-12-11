@@ -19,14 +19,14 @@ class LabelForm(forms.ModelForm):
 
 class TaskForm(forms.ModelForm):
     executor = forms.ModelChoiceField(
-        queryset=User.objects.all(),
+        queryset=User.objects.none(),  # Empieza vacío
         required=True,
         label='Ejecutor',
         empty_label='---------',
     )
 
     labels = forms.ModelMultipleChoiceField(
-        queryset=Label.objects.all(),
+        queryset=Label.objects.none(),  # Empieza vacío
         required=False,
         widget=forms.SelectMultiple(
             attrs={'class': 'form-select', 'size': 5}
@@ -47,6 +47,9 @@ class TaskForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Carga los datos REALES en el momento exacto en que se abre el formulario
+        self.fields['executor'].queryset = User.objects.all()
+        self.fields['labels'].queryset = Label.objects.all()
         self.fields['executor'].label_from_instance = (
             lambda user: user.get_full_name() or user.username
         )
