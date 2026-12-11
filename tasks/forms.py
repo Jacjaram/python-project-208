@@ -34,14 +34,3 @@ class TaskForm(forms.ModelForm):
         self.fields['executor'].label_from_instance = (
             lambda user: user.get_full_name() or user.username
         )
-
-    def clean_name(self):
-        name = self.cleaned_data.get('name')
-        tarea_existente = Task.objects.filter(name=name)
-        
-        if self.instance and self.instance.pk:
-            tarea_existente = tarea_existente.exclude(pk=self.instance.pk)
-            
-        if tarea_existente.exists():
-            raise forms.ValidationError('Ya existe una tarea con este nombre.')
-        return name

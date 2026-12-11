@@ -79,6 +79,10 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
 
     def form_valid(self, form):
         form.instance.author = self.request.user
+        # Validar que el mismo autor no tenga otra tarea con el mismo nombre
+        if Task.objects.filter(name=form.instance.name, author=self.request.user).exists():
+            form.add_error('name', 'Ya existe una tarea con este nombre.')
+            return self.form_invalid(form)
         return super().form_valid(form)
 
 
@@ -88,6 +92,13 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     template_name = 'tasks/task_update.html'
     success_url = reverse_lazy('task_list')
     success_message = 'Tarea actualizada con éxito'
+
+    def form_valid(self, form):
+        # Validar que el mismo autor no tenga otra tarea con el mismo nombre (excluyendo la actual)
+        if Task.objects.filter(name=form.instance.name, author=form.instance.author).exclude(pk=self.object.pk).exists():
+            form.add_error('name', 'Ya existe una tarea con este nombre.')
+            return self.form_invalid(form)
+        return super().form_valid(form)
 
 
 class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
