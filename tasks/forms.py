@@ -2,20 +2,17 @@ from django import forms
 from django.contrib.auth.models import User
 from .models import Task, Status, Label
 
-
 class StatusForm(forms.ModelForm):
     class Meta:
         model = Status
         fields = ['name']
         labels = {'name': 'Nombre'}
 
-
 class LabelForm(forms.ModelForm):
     class Meta:
         model = Label
         fields = ['name']
         labels = {'name': 'Nombre'}
-
 
 class TaskForm(forms.ModelForm):
     class Meta:
@@ -40,6 +37,11 @@ class TaskForm(forms.ModelForm):
 
     def clean_name(self):
         name = self.cleaned_data.get('name')
-        if Task.objects.filter(name=name).exclude(pk=self.instance.pk).exists():
+        tarea_existente = Task.objects.filter(name=name)
+        
+        if self.instance and self.instance.pk:
+            tarea_existente = tarea_existente.exclude(pk=self.instance.pk)
+            
+        if tarea_existente.exists():
             raise forms.ValidationError('Ya existe una tarea con este nombre.')
         return name
