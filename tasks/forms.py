@@ -56,6 +56,7 @@ class TaskForm(forms.ModelForm):
 
     def clean_name(self):
         name = self.cleaned_data.get('name')
-        if not self.instance.pk and Task.objects.filter(name=name).exists():
-            raise forms.ValidationError('Ya existe una tarea con este nombre.')
+        if self.instance.pk:
+            if Task.objects.filter(name=name).exclude(pk=self.instance.pk).exists():
+                raise forms.ValidationError('Ya existe una tarea con este nombre.')
         return name
