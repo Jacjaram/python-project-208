@@ -1,7 +1,5 @@
-
 from django import forms
 from django.contrib.auth.models import User
-
 from .models import Task, Status, Label
 
 
@@ -52,3 +50,9 @@ class TaskForm(forms.ModelForm):
         self.fields['executor'].label_from_instance = (
             lambda user: user.get_full_name() or user.username
         )
+
+    def clean_name(self):
+        name = self.cleaned_data.get('name')
+        if not self.instance.pk and Task.objects.filter(name=name).exists():
+            raise forms.ValidationError('Ya existe una tarea con este nombre.')
+        return name

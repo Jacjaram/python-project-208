@@ -20,7 +20,7 @@ class Label(models.Model):
 
 
 class Task(models.Model):
-    name = models.CharField(max_length=200, unique=True, verbose_name='Nombre') 
+    name = models.CharField(max_length=200, verbose_name='Nombre')
     description = models.TextField(blank=True, verbose_name='Descripción')
     status = models.ForeignKey(Status, on_delete=models.PROTECT, verbose_name='Estado')
     author = models.ForeignKey(
