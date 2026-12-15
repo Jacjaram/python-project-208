@@ -77,6 +77,11 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     success_url = reverse_lazy('task_list')
     success_message = 'Tarea creada con éxito'
 
+    def form_invalid(self, form):
+        print("DEBUG - ERRORES DEL FORMULARIO:", form.errors.as_json())
+        print("DEBUG - DATOS RECIBIDOS:", form.data.dict())
+        return super().form_invalid(form)
+
     def form_valid(self, form):
         form.instance.author = self.request.user
         # Validar que el mismo autor no tenga otra tarea con el mismo nombre
