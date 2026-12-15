@@ -78,15 +78,15 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     success_message = 'Tarea creada con éxito'
 
     def form_invalid(self, form):
-        print("FORMULARIO INVALIDO:", form.errors.as_json())
-        print("DATOS RECIBIDOS:", form.data.dict())
+        print("FORMULARIO INVALIDO:", form.errors.as_json(), flush=True)
+        print("DATOS RECIBIDOS:", form.data.dict(), flush=True)
         return super().form_invalid(form)
 
     def form_valid(self, form):
         form.instance.author = self.request.user
         # Validar que el mismo autor no tenga otra tarea con el mismo nombre
         if Task.objects.filter(name=form.instance.name, author=self.request.user).exists():
-            print("DUPLICADO:", form.instance.name, self.request.user)
+            print("DUPLICADO:", form.instance.name, self.request.user, flush=True)
             form.add_error('name', 'Ya existe una tarea con este nombre.')
             return self.form_invalid(form)
         return super().form_valid(form)
