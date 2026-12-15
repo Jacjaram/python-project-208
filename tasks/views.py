@@ -78,6 +78,8 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     success_message = 'Tarea creada con éxito'
 
     def form_invalid(self, form):
+        print("FORMULARIO INVALIDO:", form.errors.as_json())
+        print("DATOS RECIBIDOS:", form.data.dict())
         return super().form_invalid(form)
 
     def form_valid(self, form):
