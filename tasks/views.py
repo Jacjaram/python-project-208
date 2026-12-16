@@ -157,7 +157,6 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
             'Tarea eliminada con éxito.'
         )
         return super().form_valid(form)
-cñea
 
 
 # ============ ETIQUETAS ============
