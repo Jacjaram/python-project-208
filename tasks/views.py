@@ -77,25 +77,12 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     success_url = reverse_lazy('task_list')
     success_message = 'Tarea creada con éxito'
 
-    def form_invalid(self, form):
-        print("ERRORES FORMULARIO:", form.errors.as_json(), flush=True)
-        print("DATOS FORMULARIO:", form.data.dict(), flush=True)
-        return super().form_invalid(form)
-
     def form_valid(self, form):
-        print("TASK CREATE: ENTRE EN FORM_VALID", form.cleaned_data, flush=True)
-
         form.instance.author = self.request.user
-
-        # Validar que el mismo autor no tenga otra tarea con el mismo nombre
-        if Task.objects.filter(
-            name=form.instance.name,
-            author=self.request.user
-        ).exists():
-            print("DUPLICADO:", form.instance.name, self.request.user, flush=True)
+        # Validar solo para el mismo autor
+        if Task.objects.filter(name=form.instance.name, author=self.request.user).exists():
             form.add_error('name', 'Ya existe una tarea con este nombre.')
             return self.form_invalid(form)
-
         return super().form_valid(form)
 
 
@@ -107,7 +94,6 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     success_message = 'Tarea actualizada con éxito'
 
     def form_valid(self, form):
-        # Validar que el mismo autor no tenga otra tarea con el mismo nombre (excluyendo la actual)
         if Task.objects.filter(name=form.instance.name, author=form.instance.author).exclude(pk=self.object.pk).exists():
             form.add_error('name', 'Ya existe una tarea con este nombre.')
             return self.form_invalid(form)
