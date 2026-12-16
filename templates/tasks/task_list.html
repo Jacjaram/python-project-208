@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load django_bootstrap5 %}
 
@@ -54,7 +53,9 @@
                 <td>
                     <a href="{% url 'task_detail' task.pk %}" class="btn btn-sm btn-outline-info">Ver</a>
                     <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-                    <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    {% if task.author == user %}
+                        <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                    {% endif %}
                 </td>
             </tr>
             {% empty %}
