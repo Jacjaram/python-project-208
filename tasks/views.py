@@ -145,7 +145,7 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         if self.request.user.is_authenticated:
             messages.error(
                 self.request,
-                'No puedes eliminar una tarea que no has creado.'
+                'Solo el autor puede eliminar la tarea'
             )
             return redirect('task_list')
 
@@ -154,7 +154,7 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     def form_valid(self, form):
         messages.success(
             self.request,
-            'Tarea eliminada con éxito.'
+            'Tarea eliminada con éxito'
         )
         return super().form_valid(form)
 
