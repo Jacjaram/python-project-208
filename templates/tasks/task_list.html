@@ -53,7 +53,7 @@
                 <td>
                     <a href="{% url 'task_detail' task.pk %}" class="btn btn-sm btn-outline-info">Ver</a>
                     <a href="{% url 'task_update' task.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-                    {% if task.author == user %}
+                    {% if task.author.pk == user.pk %}
                         <a href="{% url 'task_delete' task.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
                     {% endif %}
                 </td>

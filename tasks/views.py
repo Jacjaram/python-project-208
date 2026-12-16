@@ -139,7 +139,7 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     success_url = reverse_lazy('task_list')
 
     def test_func(self):
-        return self.get_object().author == self.request.user
+        return self.get_object().author_id == self.request.user.pk
 
     def handle_no_permission(self):
         if self.request.user.is_authenticated:
@@ -157,7 +157,7 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
             'Tarea eliminada con éxito.'
         )
         return super().form_valid(form)
-
+cñea
 
 
 # ============ ETIQUETAS ============
