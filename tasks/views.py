@@ -1,3 +1,4 @@
+
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -6,6 +7,7 @@ from django.db.models import ProtectedError
 from django.shortcuts import redirect
 from django.contrib import messages
 from django_filters.views import FilterView
+
 from .models import Status, Label, Task
 from .forms import StatusForm, LabelForm, TaskForm
 from .filters import TaskFilter
@@ -47,8 +49,12 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
             messages.success(request, 'Estado eliminado con éxito')
             return response
         except ProtectedError:
-            messages.error(request, 'No se puede eliminar el estado porque está en uso')
+            messages.error(
+                request,
+                'No se puede eliminar el estado porque está en uso'
+            )
             return redirect('status_list')
+
 
 # ============ TAREAS ============
 
@@ -77,12 +83,34 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
     success_url = reverse_lazy('task_list')
     success_message = 'Tarea creada con éxito'
 
+    def get_initial(self):
+        initial = super().get_initial()
+        initial['executor'] = self.request.user.pk
+        return initial
+
+    def form_invalid(self, form):
+        print("ERRORES FORMULARIO:", form.errors.as_json(), flush=True)
+        print("DATOS FORMULARIO:", form.data.dict(), flush=True)
+        return super().form_invalid(form)
+
     def form_valid(self, form):
+        print("TASK CREATE: ENTRE EN FORM_VALID", form.cleaned_data, flush=True)
+
         form.instance.author = self.request.user
-        # Validar solo para el mismo autor
-        if Task.objects.filter(name=form.instance.name, author=self.request.user).exists():
+
+        if Task.objects.filter(
+            name=form.instance.name,
+            author=self.request.user
+        ).exists():
+            print(
+                "DUPLICADO:",
+                form.instance.name,
+                self.request.user,
+                flush=True
+            )
             form.add_error('name', 'Ya existe una tarea con este nombre.')
             return self.form_invalid(form)
+
         return super().form_valid(form)
 
 
@@ -94,9 +122,13 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     success_message = 'Tarea actualizada con éxito'
 
     def form_valid(self, form):
-        if Task.objects.filter(name=form.instance.name, author=form.instance.author).exclude(pk=self.object.pk).exists():
+        if Task.objects.filter(
+            name=form.instance.name,
+            author=form.instance.author
+        ).exclude(pk=self.object.pk).exists():
             form.add_error('name', 'Ya existe una tarea con este nombre.')
             return self.form_invalid(form)
+
         return super().form_valid(form)
 
 
