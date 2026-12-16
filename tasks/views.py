@@ -132,6 +132,7 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return super().form_valid(form)
 
 
+
 class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Task
     template_name = 'tasks/task_delete.html'
@@ -140,12 +141,23 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     def test_func(self):
         return self.get_object().author == self.request.user
 
+    def handle_no_permission(self):
+        if self.request.user.is_authenticated:
+            messages.error(
+                self.request,
+                'No puedes eliminar una tarea que no has creado.'
+            )
+            return redirect('task_list')
+
+        return super().handle_no_permission()
+
     def form_valid(self, form):
         messages.success(
             self.request,
             'Tarea eliminada con éxito.'
         )
         return super().form_valid(form)
+
 
 
 # ============ ETIQUETAS ============
