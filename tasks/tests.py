@@ -84,10 +84,20 @@ class TaskCRUDTests(TestCase):
 
     def test_task_delete_by_other_user_forbidden(self):
         self.client.login(username='user2', password='pass123')
-        response = self.client.post(reverse('task_delete', args=[self.task.pk]))
-        self.assertEqual(response.status_code, 403)
+
+        response = self.client.post(
+            reverse('task_delete', args=[self.task.pk])
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, reverse('task_list'))
         self.assertTrue(Task.objects.filter(pk=self.task.pk).exists())
 
+        messages = list(response.wsgi_request._messages)
+        self.assertEqual(
+            str(messages[0]),
+            'Solo el autor puede eliminar la tarea'
+        )
 
 # ============ ETIQUETAS ============
 
