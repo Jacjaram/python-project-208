@@ -1,8 +1,14 @@
 # Gestor de tareas
 
-Aplicación web desarrollada con Django para gestionar tareas, usuarios, estados y etiquetas. Permite crear, editar, asignar y eliminar tareas, así como filtrarlas según diferentes criterios.
+[![hexlet-check](https://github.com/Jacjaram/python-project-208/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Jacjaram/python-project-208/actions)
 
-## Stack tecnológico
+Aplicación web desarrollada con Django para gestionar tareas, usuarios, estados y etiquetas. Permite crear, editar, asignar y eliminar tareas, así como filtrar tareas según diferentes criterios.
+
+Proyecto de aprendizaje de Códica: https://app.codica.la/programs/python
+
+Así debería funcionar: https://files.hexlet.app/a/64zdfp
+
+## Stack
 
 - Python 3.12
 - Django
@@ -14,6 +20,7 @@ Aplicación web desarrollada con Django para gestionar tareas, usuarios, estados
 - Coverage
 - Gunicorn
 - Render
+- Sentry
 
 ## Requisitos
 
@@ -54,7 +61,7 @@ La aplicación utiliza las siguientes variables de entorno:
 
 En desarrollo local, si no se configura `DATABASE_URL`, la aplicación utiliza SQLite.
 
-En producción, configura las variables de entorno desde el panel de Render.
+En producción, las variables de entorno se configuran desde el panel de Render.
 
 ## Uso
 
@@ -82,12 +89,16 @@ Ejecutar las pruebas automatizadas y comprobar la cobertura:
 make test
 ```
 
-La configuración de integración continua ejecuta estas comprobaciones automáticamente mediante GitHub Actions.
+La integración continua ejecuta estas comprobaciones automáticamente mediante GitHub Actions.
 
 ## Aplicación desplegada
 
 https://python-project-208-1.onrender.com
 
+## Pruebas automáticas de Códica
+
+Las pruebas se ejecutan automáticamente en cada commit. El archivo `.github/workflows/hexlet-check.yml` es el responsable de ejecutarlas. No debe eliminarse ni renombrarse.
+
 ## Acerca de Códica
 
-[Códica](https://app.codica.la/) es una escuela de programación con programas de aprendizaje práctico, acompañamiento de mentores y proyectos reales.
+[Códica](https://app.codica.la/) es una escuela de programación con programas de aprendizaje práctico, acompañamiento de mentores y proyectos reales que quedan en el currículum de sus estudiantes. Este repositorio es uno de esos proyectos.
