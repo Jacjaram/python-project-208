@@ -16,6 +16,7 @@ migrate:
 	uv run python manage.py migrate
 
 render-start:
+	uv run python manage.py migrate
 	uv run gunicorn task_manager.wsgi
 
 start:
