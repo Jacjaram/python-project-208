@@ -1,44 +1,93 @@
 # Gestor de tareas
 
-[![hexlet-check](https://github.com/Jacjaram/python-project-208/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Jacjaram/python-project-208/actions)
+Aplicación web desarrollada con Django para gestionar tareas, usuarios, estados y etiquetas. Permite crear, editar, asignar y eliminar tareas, así como filtrarlas según diferentes criterios.
 
-Aprenderás con un proyecto real cómo diseñar bases de datos, usar plataformas PaaS, integrar un servicio de seguimiento de errores, trabajar con ORM, Django, plantillas y Bootstrap.
+## Stack tecnológico
 
-Proyecto de aprendizaje de Códica: https://app.codica.la/programs/python
-Así debería funcionar: https://files.hexlet.app/a/64zdfp
+- Python 3.12
+- Django
+- PostgreSQL (producción)
+- SQLite (desarrollo local)
+- Bootstrap 5
+- uv
+- Ruff
+- Coverage
+- Gunicorn
+- Render
 
-## Stack
+## Requisitos
 
-- Python
+- Python 3.12 o superior
+- [uv](https://docs.astral.sh/uv/)
 
 ## Instalación
 
-<!-- Describa la instalación: clonación, dependencias, variables de entorno -->
+Clonar el repositorio:
 
 ```bash
 git clone https://github.com/Jacjaram/python-project-208.git
 cd python-project-208
 ```
 
+Instalar las dependencias:
+
+```bash
+uv sync
+```
+
+Aplicar las migraciones:
+
+```bash
+uv run python manage.py migrate
+```
+
+## Variables de entorno
+
+La aplicación utiliza las siguientes variables de entorno:
+
+| Variable | Descripción |
+|---|---|
+| `SECRET_KEY` | Clave secreta de Django. |
+| `DEBUG` | Activa o desactiva el modo de depuración. |
+| `DATABASE_URL` | URL de conexión a la base de datos. |
+| `SENTRY_DSN` | DSN para el seguimiento de errores con Sentry. |
+
+En desarrollo local, si no se configura `DATABASE_URL`, la aplicación utiliza SQLite.
+
+En producción, configura las variables de entorno desde el panel de Render.
+
 ## Uso
 
-<!-- Agregue ejemplos de ejecución y una grabación de asciinema: esto es lo que miran los empleadores -->
+Iniciar el servidor de desarrollo:
 
----
+```bash
+make start-server
+```
 
-<details>
-<summary>Pruebas automáticas de Códica</summary>
+La aplicación estará disponible en:
 
-Las pruebas se ejecutan en cada commit. El archivo `.github/workflows/hexlet-check.yml` es el responsable de ejecutarlas: no lo elimine ni lo renombre, y no cambie el nombre del repositorio.
+http://127.0.0.1:3000
 
-</details>
+## Comprobaciones de calidad
 
-## Acerca de Códica
+Ejecutar Ruff para revisar el código:
 
-[Códica](https://app.codica.la/) es una escuela de programación: programas de aprendizaje propios con práctica, apoyo de mentores y proyectos reales que quedan en su currículum. Este repositorio es uno de esos proyectos.
+```bash
+make lint
+```
 
+Ejecutar las pruebas automatizadas y comprobar la cobertura:
+
+```bash
+make test
+```
+
+La configuración de integración continua ejecuta estas comprobaciones automáticamente mediante GitHub Actions.
 
 ## Aplicación desplegada
 
-https://python-project-208-9wvr.onrender.com
-EOF
+https://python-project-208-1.onrender.com
+
+## Acerca de Códica
+
+[Códica](https://app.codica.la/) es una escuela de programación con programas de aprendizaje práctico, acompañamiento de mentores y proyectos reales.
