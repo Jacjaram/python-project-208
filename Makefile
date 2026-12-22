@@ -24,3 +24,10 @@ start:
 
 build:
 	./build.sh
+
+lint:
+	uv run ruff check .
+
+test:
+	uv run coverage run manage.py test
+	uv run coverage report

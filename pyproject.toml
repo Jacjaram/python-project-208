@@ -14,3 +14,29 @@ dependencies = [
     "sentry-sdk>=2.75.0",
     "whitenoise>=6.12.0",
 ]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint]
+ignore = ["RUF012"]
+
+[tool.ruff]
+exclude = ["migrations"]
+
+[tool.coverage.run]
+source = ["tasks", "users"]
+omit = [
+    "*/migrations/*",
+    "*/tests.py",
+    "*/admin.py",
+    "*/apps.py",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true

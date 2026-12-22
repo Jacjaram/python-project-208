@@ -1,17 +1,23 @@
 
-from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.core.exceptions import PermissionDenied
 from django.db.models import ProtectedError
 from django.shortcuts import redirect
-from django.contrib import messages
+from django.urls import reverse_lazy
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 from django_filters.views import FilterView
 
-from .models import Status, Label, Task
-from .forms import StatusForm, LabelForm, TaskForm
 from .filters import TaskFilter
-
+from .forms import LabelForm, StatusForm, TaskForm
+from .models import Label, Status, Task
 
 # ============ ESTADOS ============
 
@@ -94,20 +100,12 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         return super().form_invalid(form)
 
     def form_valid(self, form):
-        print("TASK CREATE: ENTRE EN FORM_VALID", form.cleaned_data, flush=True)
-
         form.instance.author = self.request.user
 
         if Task.objects.filter(
             name=form.instance.name,
             author=self.request.user
         ).exists():
-            print(
-                "DUPLICADO:",
-                form.instance.name,
-                self.request.user,
-                flush=True
-            )
             form.add_error('name', 'Ya existe una tarea con este nombre.')
             return self.form_invalid(form)
 
@@ -143,11 +141,9 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def handle_no_permission(self):
         if self.request.user.is_authenticated:
-            messages.error(
-                self.request,
+            raise PermissionDenied(
                 'Solo el autor puede eliminar la tarea'
             )
-            return redirect('task_list')
 
         return super().handle_no_permission()
 
@@ -157,7 +153,6 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
             'Tarea eliminada con éxito'
         )
         return super().form_valid(form)
-
 
 # ============ ETIQUETAS ============
 

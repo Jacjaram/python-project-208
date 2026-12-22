@@ -1,6 +1,7 @@
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+
 
 class UserRegisterForm(UserCreationForm):
     first_name = forms.CharField(max_length=150, required=True, label='Nombre')

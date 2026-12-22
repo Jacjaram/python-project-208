@@ -1,6 +1,7 @@
 from django import forms
-from django.contrib.auth.models import User
-from .models import Task, Status, Label
+
+from .models import Label, Status, Task
+
 
 class StatusForm(forms.ModelForm):
     class Meta:
