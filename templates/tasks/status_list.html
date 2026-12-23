@@ -1,42 +1,32 @@
-
 {% extends "base.html" %}
+{% load django_bootstrap5 %}
 
 {% block content %}
-<div class="mx-auto mt-8 max-w-5xl">
-    <div class="mb-6 flex items-center justify-between">
-        <h1 class="text-2xl font-bold text-gray-900">Estados</h1>
-        <a href="{% url 'status_create' %}"
-           class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
-            Crear estado
-        </a>
-    </div>
-
-    <div class="overflow-x-auto rounded-lg bg-white shadow">
-        <table class="min-w-full divide-y divide-gray-200">
-            <thead class="bg-gray-50">
-                <tr>
-                    <th class="px-4 py-3 text-left text-xs font-medium uppercase text-gray-500">ID</th>
-                    <th class="px-4 py-3 text-left text-xs font-medium uppercase text-gray-500">Nombre</th>
-                    <th class="px-4 py-3 text-left text-xs font-medium uppercase text-gray-500">Fecha de creación</th>
-                    <th class="px-4 py-3 text-left text-xs font-medium uppercase text-gray-500">Acciones</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-                {% for status in statuses %}
-                <tr class="hover:bg-gray-50">
-                    <td class="px-4 py-3 text-sm text-gray-700">{{ status.id }}</td>
-                    <td class="px-4 py-3 text-sm text-gray-700">{{ status.name }}</td>
-                    <td class="px-4 py-3 text-sm text-gray-700">{{ status.created_at|date:"d.m.Y H:i" }}</td>
-                    <td class="px-4 py-3 text-sm">
-                        <div class="flex gap-3">
-                            <a href="{% url 'status_update' status.pk %}" class="text-indigo-600 hover:text-indigo-800">Editar</a>
-                            <a href="{% url 'status_delete' status.pk %}" class="text-red-600 hover:text-red-800">Eliminar</a>
-                        </div>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+<div class="container mt-4">
+    <h1>Estados</h1>
+    <a href="{% url 'status_create' %}" class="btn btn-primary mb-3">Crear estado</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Fecha de creación</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for status in statuses %}
+            <tr>
+                <td>{{ status.id }}</td>
+                <td>{{ status.name }}</td>
+                <td>{{ status.created_at|date:"d.m.Y H:i" }}</td>
+                <td>
+                    <a href="{% url 'status_update' status.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a href="{% url 'status_delete' status.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 {% endblock %}
