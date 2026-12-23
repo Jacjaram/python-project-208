@@ -9,10 +9,8 @@ dj-database-url==3.1.2
 django==6.1.3
     # via
     #   dj-database-url
-    #   django-bootstrap5
     #   django-filter
     #   hexlet-code
-django-bootstrap5==26.4
     # via hexlet-code
 django-filter==26.2
     # via hexlet-code

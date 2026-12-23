@@ -1,6 +1,10 @@
+
 {% extends "base.html" %}
-{% block title %}Inicio{% endblock %}
+{% load i18n %}
+
+{% block title %}{% trans "Inicio" %}{% endblock %}
+
 {% block content %}
-<h1>Bienvenido al Gestor de Tareas</h1>
-<p class="lead">Organiza tu trabajo pendiente, asigna tareas y realiza seguimiento del progreso.</p>
+<h1>{% trans "Bienvenido al Gestor de Tareas" %}</h1>
+<p class="lead">{% trans "Organiza tu trabajo pendiente, asigna tareas y realiza seguimiento del progreso." %}</p>
 {% endblock %}

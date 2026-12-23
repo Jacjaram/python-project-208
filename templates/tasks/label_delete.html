@@ -1,14 +1,20 @@
+
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
+{% load i18n %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1>Eliminar etiqueta</h1>
-    <p>¿Estás seguro de eliminar la etiqueta "{{ object.name }}"?</p>
-    <form method="post">
+<div class="mx-auto mt-8 max-w-2xl rounded-lg bg-white p-6 shadow">
+    <h1 class="mb-4 text-2xl font-bold text-gray-900">{% trans "Eliminar etiqueta" %}</h1>
+    <p class="mb-6 text-gray-700">{% trans "¿Estás seguro de eliminar la etiqueta" %} "{{ object.name }}"?</p>
+
+    <form method="post" class="flex gap-3">
         {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-        <a href="{% url 'label_list' %}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">
+            {% trans "Sí, eliminar" %}
+        </button>
+        <a href="{% url 'label_list' %}" class="rounded-md bg-gray-200 px-4 py-2 font-medium text-gray-700 hover:bg-gray-300">
+            {% trans "Cancelar" %}
+        </a>
     </form>
 </div>
 {% endblock %}
