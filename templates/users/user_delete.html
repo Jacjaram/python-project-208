@@ -1,10 +1,26 @@
+
 {% extends "base.html" %}
+
 {% block content %}
-<h2>Eliminar usuario</h2>
-<p>¿Estás seguro de eliminar a "{{ object.username }}"?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-    <a href="{% url 'users_list' %}" class="btn btn-secondary">Cancelar</a>
-</form>
+<div class="mx-auto mt-8 max-w-2xl rounded-lg bg-white p-6 shadow">
+    <h2 class="mb-4 text-2xl font-bold text-gray-900">Eliminar usuario</h2>
+
+    <p class="mb-6 text-gray-700">
+        ¿Estás seguro de eliminar a "{{ object.username }}"?
+    </p>
+
+    <form method="post" class="flex flex-wrap gap-3">
+        {% csrf_token %}
+
+        <button type="submit"
+                class="rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">
+            Sí, eliminar
+        </button>
+
+        <a href="{% url 'users_list' %}"
+           class="rounded-md bg-gray-500 px-4 py-2 font-medium text-white hover:bg-gray-600">
+            Cancelar
+        </a>
+    </form>
+</div>
 {% endblock %}

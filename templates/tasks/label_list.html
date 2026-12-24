@@ -1,32 +1,41 @@
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1>Etiquetas</h1>
-    <a href="{% url 'label_create' %}" class="btn btn-primary mb-3">Crear etiqueta</a>
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Fecha de creación</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for label in labels %}
-            <tr>
-                <td>{{ label.id }}</td>
-                <td>{{ label.name }}</td>
-                <td>{{ label.created_at|date:"d.m.Y H:i" }}</td>
-                <td>
-                    <a href="{% url 'label_update' label.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-                    <a href="{% url 'label_delete' label.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="mt-4">
+    <h1 class="mb-6 text-2xl font-bold text-gray-900">Etiquetas</h1>
+
+    <a href="{% url 'label_create' %}"
+       class="mb-4 inline-block rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
+        Crear etiqueta
+    </a>
+
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Nombre</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Fecha de creación</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-gray-200">
+                {% for label in labels %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-4 py-3 text-sm text-gray-700">{{ label.id }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">{{ label.name }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-700">{{ label.created_at|date:"d.m.Y H:i" }}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-sm">
+                        <a href="{% url 'label_update' label.pk %}"
+                           class="mr-2 text-blue-600 hover:underline">Editar</a>
+                        <a href="{% url 'label_delete' label.pk %}"
+                           class="text-red-600 hover:underline">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

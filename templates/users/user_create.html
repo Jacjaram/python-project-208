@@ -1,13 +1,39 @@
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
 
 {% block content %}
-<div class="container mt-4">
-    <h2>Registrar usuario</h2>
-    <form method="post" class="mt-3">
+<div class="mx-auto mt-8 max-w-2xl">
+    <h2 class="mb-6 text-2xl font-bold text-gray-900">Registrar usuario</h2>
+
+    <form method="post" class="space-y-5 rounded-lg bg-white p-6 shadow">
         {% csrf_token %}
-        {% bootstrap_form form %}
-        <button type="submit" class="btn btn-primary mt-3">Registrar</button>
+
+        {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}"
+                       class="mb-2 block text-sm font-medium text-gray-700">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        {% for error in form.non_field_errors %}
+            <p class="text-sm text-red-600">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit"
+                class="rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
+            Registrar
+        </button>
     </form>
 </div>
 {% endblock %}

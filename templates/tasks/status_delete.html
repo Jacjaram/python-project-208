@@ -1,14 +1,25 @@
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1>Eliminar estado</h1>
-    <p>¿Estás seguro de eliminar el estado "{{ object.name }}"?</p>
-    <form method="post">
+<div class="mx-auto mt-4 max-w-3xl">
+    <h1 class="mb-6 text-2xl font-bold text-gray-900">Eliminar estado</h1>
+
+    <p class="mb-6 text-gray-700">
+        ¿Estás seguro de eliminar el estado "{{ object.name }}"?
+    </p>
+
+    <form method="post" class="flex flex-wrap gap-3">
         {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-        <a href="{% url 'status_list' %}" class="btn btn-secondary">Cancelar</a>
+
+        <button type="submit"
+                class="rounded-md bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700">
+            Sí, eliminar
+        </button>
+
+        <a href="{% url 'status_list' %}"
+           class="rounded-md bg-gray-200 px-4 py-2 font-medium text-gray-800 hover:bg-gray-300">
+            Cancelar
+        </a>
     </form>
 </div>
 {% endblock %}

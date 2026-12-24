@@ -27,7 +27,7 @@ class TaskForm(forms.ModelForm):
             'labels': 'Etiquetas',
         }
         widgets = {
-            'labels': forms.SelectMultiple(attrs={'class': 'form-select', 'size': 5}),
+            'labels': forms.SelectMultiple(attrs={'size': 5}),
         }
 
     def __init__(self, *args, **kwargs):

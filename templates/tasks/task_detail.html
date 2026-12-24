@@ -1,20 +1,28 @@
 {% extends "base.html" %}
-{% load django_bootstrap5 %}
 
 {% block content %}
-<div class="container mt-4">
-    <h1>{{ task.name }}</h1>
-    <p><strong>Descripción:</strong> {{ task.description }}</p>
-    <p><strong>Estado:</strong> {{ task.status.name }}</p>
-    <p><strong>Autor:</strong> {{ task.author.get_full_name|default:task.author.username }}</p>
-    <p><strong>Ejecutor:</strong> {{ task.executor.get_full_name|default:task.executor.username }}</p>
-    <p><strong>Etiquetas:</strong>
-        {% for label in task.labels.all %}
-            {{ label.name }}{% if not forloop.last %}, {% endif %}
-        {% empty %}
-            Sin etiquetas
-        {% endfor %}
-    </p>
-    <p><strong>Fecha de creación:</strong> {{ task.created_at|date:"d.m.Y H:i" }}</p>
+<div class="mx-auto mt-4 max-w-3xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <h1 class="mb-6 text-2xl font-bold text-gray-900">{{ task.name }}</h1>
+
+    <div class="space-y-4 text-gray-700">
+        <p><strong class="font-semibold text-gray-900">Descripción:</strong> {{ task.description }}</p>
+
+        <p><strong class="font-semibold text-gray-900">Estado:</strong> {{ task.status.name }}</p>
+
+        <p><strong class="font-semibold text-gray-900">Autor:</strong> {{ task.author.get_full_name|default:task.author.username }}</p>
+
+        <p><strong class="font-semibold text-gray-900">Ejecutor:</strong> {{ task.executor.get_full_name|default:task.executor.username }}</p>
+
+        <p>
+            <strong class="font-semibold text-gray-900">Etiquetas:</strong>
+            {% for label in task.labels.all %}
+                {{ label.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Sin etiquetas
+            {% endfor %}
+        </p>
+
+        <p><strong class="font-semibold text-gray-900">Fecha de creación:</strong> {{ task.created_at|date:"d.m.Y H:i" }}</p>
+    </div>
 </div>
 {% endblock %}
