@@ -42,12 +42,6 @@ Instalar las dependencias:
 uv sync
 ```
 
-Aplicar las migraciones:
-
-```bash
-uv run python manage.py migrate
-```
-
 ## Variables de entorno
 
 La aplicación utiliza las siguientes variables de entorno:
@@ -59,9 +53,26 @@ La aplicación utiliza las siguientes variables de entorno:
 | `DATABASE_URL` | URL de conexión a la base de datos. |
 | `SENTRY_DSN` | DSN para el seguimiento de errores con Sentry. |
 
-En desarrollo local, si no se configura `DATABASE_URL`, la aplicación utiliza SQLite.
+En desarrollo local, las variables se pueden configurar desde la terminal:
 
-En producción, las variables de entorno se configuran desde el panel de Render.
+```bash
+export SECRET_KEY='tu-clave-secreta'
+export DEBUG=True
+```
+
+Si no se configura `DATABASE_URL`, la aplicación utiliza SQLite de forma predeterminada.
+
+En producción, las variables de entorno se configuran desde el panel de Render. El modo de depuración debe permanecer desactivado (`DEBUG=False`).
+
+`SENTRY_DSN` es opcional.
+
+## Migraciones
+
+Aplicar las migraciones de la base de datos:
+
+```bash
+uv run python manage.py migrate
+```
 
 ## Uso
 

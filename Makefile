@@ -30,4 +30,4 @@ lint:
 
 test:
 	uv run coverage run manage.py test
-	uv run coverage report
+	uv run coverage report --fail-under=90
