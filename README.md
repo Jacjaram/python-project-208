@@ -2,6 +2,8 @@
 
 [![hexlet-check](https://github.com/Jacjaram/python-project-208/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Jacjaram/python-project-208/actions)
 
+[![Quality Checks](https://github.com/Jacjaram/python-project-208/actions/workflows/quality.yml/badge.svg)](https://github.com/Jacjaram/python-project-208/actions/workflows/quality.yml)
+
 Aplicación web desarrollada con Django para gestionar tareas, usuarios, estados y etiquetas. Permite crear, editar, asignar y eliminar tareas, así como filtrar tareas según diferentes criterios.
 
 Proyecto de aprendizaje de Códica: https://app.codica.la/programs/python
