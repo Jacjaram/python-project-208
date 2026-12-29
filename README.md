@@ -1,5 +1,6 @@
 # Gestor de tareas
 
+
 [![hexlet-check](https://github.com/Jacjaram/python-project-208/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Jacjaram/python-project-208/actions)
 
 [![Quality Checks](https://github.com/Jacjaram/python-project-208/actions/workflows/quality.yml/badge.svg)](https://github.com/Jacjaram/python-project-208/actions/workflows/quality.yml)
