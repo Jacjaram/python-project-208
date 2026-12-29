@@ -18,7 +18,6 @@ from .filters import TaskFilter
 from .forms import LabelForm, StatusForm, TaskForm
 from .models import Label, Status, Task
 
-
 # ============ ESTADOS ============
 
 class StatusListView(LoginRequiredMixin, ListView):
