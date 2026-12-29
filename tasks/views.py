@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
+from django.db import transaction
 from django.db.models import ProtectedError
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
@@ -41,6 +42,20 @@ class StatusUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     success_message = 'Estado actualizado con éxito'
 
 
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        try:
+            with transaction.atomic():
+                response = super().post(request, *args, **kwargs)
+            messages.success(request, 'Estado eliminado con éxito')
+            return response
+        except ProtectedError:
+            messages.error(
+                request,
+                'No se puede eliminar el estado porque está en uso'
+            )
+            return redirect('status_list')
+
 class StatusDeleteView(LoginRequiredMixin, DeleteView):
     model = Status
     template_name = 'tasks/status_delete.html'
@@ -49,7 +64,8 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         try:
-            response = super().post(request, *args, **kwargs)
+            with transaction.atomic():
+                response = super().post(request, *args, **kwargs)
             messages.success(request, 'Estado eliminado con éxito')
             return response
         except ProtectedError:
@@ -187,7 +203,8 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         try:
-            response = super().post(request, *args, **kwargs)
+            with transaction.atomic():
+                response = super().post(request, *args, **kwargs)
             messages.success(request, 'Etiqueta eliminada con éxito')
             return response
         except ProtectedError:
