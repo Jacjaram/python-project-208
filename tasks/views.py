@@ -18,6 +18,7 @@ from .filters import TaskFilter
 from .forms import LabelForm, StatusForm, TaskForm
 from .models import Label, Status, Task
 
+
 # ============ ESTADOS ============
 
 class StatusListView(LoginRequiredMixin, ListView):
@@ -42,20 +43,6 @@ class StatusUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
     success_message = 'Estado actualizado con éxito'
 
 
-    def post(self, request, *args, **kwargs):
-        self.object = self.get_object()
-        try:
-            with transaction.atomic():
-                response = super().post(request, *args, **kwargs)
-            messages.success(request, 'Estado eliminado con éxito')
-            return response
-        except ProtectedError:
-            messages.error(
-                request,
-                'No se puede eliminar el estado porque está en uso'
-            )
-            return redirect('status_list')
-
 class StatusDeleteView(LoginRequiredMixin, DeleteView):
     model = Status
     template_name = 'tasks/status_delete.html'
@@ -64,8 +51,7 @@ class StatusDeleteView(LoginRequiredMixin, DeleteView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         try:
-            with transaction.atomic():
-                response = super().post(request, *args, **kwargs)
+            response = super().post(request, *args, **kwargs)
             messages.success(request, 'Estado eliminado con éxito')
             return response
         except ProtectedError:
