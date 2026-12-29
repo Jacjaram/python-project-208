@@ -1,10 +1,10 @@
-
-setup:
-	uv sync
-	uv run python manage.py migrate
+setup: install collectstatic migrate
 
 install:
 	uv sync
+
+start:
+	uv run python manage.py runserver
 
 start-server:
 	uv run python manage.py runserver 0.0.0.0:3000
@@ -16,11 +16,7 @@ migrate:
 	uv run python manage.py migrate
 
 render-start:
-	uv run python manage.py migrate
 	uv run gunicorn task_manager.wsgi
-
-start:
-	uv run python manage.py runserver
 
 build:
 	./build.sh

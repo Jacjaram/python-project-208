@@ -3,15 +3,20 @@ from pathlib import Path
 
 import dj_database_url
 import sentry_sdk
+from dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.environ.get(
-    'SECRET_KEY',
-    'django-insecure-dev-only-change-me'
-)
-
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+
+SECRET_KEY = os.environ.get('SECRET_KEY')
+if not SECRET_KEY:
+    raise ValueError(
+        'La variable de entorno SECRET_KEY es obligatoria. '
+        'En local, crea un .env basado en .env.example.'
+    )
 
 ALLOWED_HOSTS = ['webserver', '.onrender.com', 'localhost', '127.0.0.1']
 
@@ -31,6 +36,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -48,6 +54,7 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -81,6 +88,9 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'es'
 TIME_ZONE = 'UTC'
 USE_I18N = True
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
 USE_TZ = True
 
 STATIC_URL = '/static/'
@@ -96,8 +106,6 @@ LOGOUT_REDIRECT_URL = 'home'
 
 sentry_sdk.init(
     dsn=os.environ.get('SENTRY_DSN'),
-    environment='production',
-    debug=True,
+    environment=os.environ.get('SENTRY_ENVIRONMENT', 'production'),
+    debug=False,
 )
-
-print(f"DEBUG SENTRY: DSN={os.environ.get('SENTRY_DSN')}")

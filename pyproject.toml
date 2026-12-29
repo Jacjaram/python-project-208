@@ -20,11 +20,11 @@ dev = [
     "ruff>=0.17.8",
 ]
 
+[tool.ruff]
+exclude = ["migrations", "task_manager/settings.py"]
+
 [tool.ruff.lint]
 ignore = ["RUF012"]
-
-[tool.ruff]
-exclude = ["migrations"]
 
 [tool.coverage.run]
 source = ["tasks", "users"]
@@ -37,5 +37,5 @@ omit = [
 ]
 
 [tool.coverage.report]
-fail_under = 85
+fail_under = 90
 show_missing = true
