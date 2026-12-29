@@ -1,5 +1,8 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.db.models import ProtectedError
+from django.db.models.signals import pre_delete
+from django.dispatch import receiver
 from django.utils import timezone
 
 
@@ -34,3 +37,13 @@ class Task(models.Model):
 
     def __str__(self):
         return self.name
+
+
+@receiver(pre_delete, sender=Label)
+def prevent_label_delete_if_used(sender, instance, **kwargs):
+    """Bloquea el borrado de una etiqueta vinculada a tareas (nivel de modelo)."""
+    if instance.task_set.exists():
+        raise ProtectedError(
+            'No se puede eliminar la etiqueta porque está en uso',
+            []
+        )

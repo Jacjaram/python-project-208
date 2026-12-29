@@ -1,4 +1,3 @@
-
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -69,6 +68,12 @@ class TaskListView(LoginRequiredMixin, FilterView):
     template_name = 'tasks/task_list.html'
     context_object_name = 'tasks'
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        return queryset.select_related(
+            'status', 'author', 'executor'
+        ).prefetch_related('labels')
+
     def get_filterset_kwargs(self, filterset_class):
         kwargs = super().get_filterset_kwargs(filterset_class)
         kwargs['request'] = self.request
@@ -92,11 +97,6 @@ class TaskCreateView(LoginRequiredMixin, SuccessMessageMixin, CreateView):
         initial = super().get_initial()
         initial['executor'] = self.request.user.pk
         return initial
-
-    def form_invalid(self, form):
-        print("ERRORES FORMULARIO:", form.errors.as_json(), flush=True)
-        print("DATOS FORMULARIO:", form.data.dict(), flush=True)
-        return super().form_invalid(form)
 
     def form_valid(self, form):
         form.instance.author = self.request.user
@@ -129,7 +129,6 @@ class TaskUpdateView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
         return super().form_valid(form)
 
 
-
 class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Task
     template_name = 'tasks/task_delete.html'
@@ -154,6 +153,7 @@ class TaskDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
             'Tarea eliminada con éxito'
         )
         return super().form_valid(form)
+
 
 # ============ ETIQUETAS ============
 
@@ -186,14 +186,13 @@ class LabelDeleteView(LoginRequiredMixin, DeleteView):
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
-
-        if Task.objects.filter(labels=self.object).exists():
+        try:
+            response = super().post(request, *args, **kwargs)
+            messages.success(request, 'Etiqueta eliminada con éxito')
+            return response
+        except ProtectedError:
             messages.error(
                 request,
                 'No se puede eliminar la etiqueta porque está en uso'
             )
             return redirect('label_list')
-
-        response = super().post(request, *args, **kwargs)
-        messages.success(request, 'Etiqueta eliminada con éxito')
-        return response
